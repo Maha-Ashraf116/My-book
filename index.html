@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كتاب تكنولوجيا التعليم التفاعلي - جامعة أسوان</title>
+    <!-- استدعاء Tailwind CSS و FontAwesome وتنسيقات الرموز -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- إعدادات Tailwind لتخصيص الألوان التفاعلية غير التقليدية للمشروع -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sepiaBg: '#fbf5e6',
+                        sepiaText: '#3a2b16',
+                        sepiaBorder: '#e6d3af',
+                        cyberDark: '#080c14',
+                        cyberCard: '#111827',
+                        cyberCyan: '#00f2fe',
+                        cyberMagenta: '#ff007f',
+                        creamBg: '#fcfaf2',
+                        creamText: '#1f2937'
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050811;
+            background-image: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.9) 0%, rgba(3, 7, 18, 1) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* تأثيرات النيون الجذابة وعريضة الحواف */
+        .neon-shadow-cyan {
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.35);
+        }
+        .neon-text-gradient {
+            background: linear-gradient(135deg, #00f2fe 0%, #9b5de5 50%, #ff007f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.15);
+        }
+
+        /* تأثير ثلاثي الأبعاد عميق للكتاب المفتوح */
+        .book-3d {
+            box-shadow: 0 35px 80px rgba(0,0,0,0.9), 
+                        inset 0 1px 0 rgba(255,255,255,0.05);
+            transform-style: preserve-3d;
+            perspective: 2000px;
+        }
+
+        /* كعب الكتاب الأوسط */
+        .book-spine {
+            background: linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 15%, rgba(255,255,255,0.1) 50%, rgba(0,0,0,0.2) 85%, rgba(0,0,0,0.6) 100%);
+            box-shadow: 0 0 15px rgba(0,0,0,0.7);
+        }
+
+        /* أنيميشن ناعم لتأثير تقليب الصفحات */
+        @keyframes flipPageLeft {
+            0% { transform: rotateY(0deg); transform-origin: right center; }
+            100% { transform: rotateY(-180deg); transform-origin: right center; }
+        }
+
+        @keyframes flipPageRight {
+            0% { transform: rotateY(0deg); transform-origin: left center; }
+            100% { transform: rotateY(180deg); transform-origin: left center; }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.4);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 242, 254, 0.35);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff007f;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6 flex flex-col justify-between min-h-screen text-white relative">
+
+    <!-- تزيينات الخلفية الملونة المتوهجة -->
+    <div class="absolute top-20 left-10 w-96 h-96 bg-cyan-500/10 rounded-full filter blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/10 rounded-full filter blur-[120px] pointer-events-none"></div>
+
+    <!-- الجزء العلوي: هيدر لوحة التحكم ودمج شعارات جامعة أسوان وكلية التربية النوعية التفاعلية -->
+    <header class="w-full max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 bg-slate-950/90 backdrop-blur-xl p-5 rounded-3xl border border-slate-800 shadow-2xl z-20">
+        
+        <!-- شعار جامعة أسوان المطور SVG متوهج عالي الدقة -->
+        <div class="flex items-center gap-3">
+            <div class="w-14 h-14 flex items-center justify-center bg-slate-900 rounded-2xl border border-cyan-500/30 p-1 shadow-[0_0_15px_rgba(0,242,254,0.15)] hover:scale-105 transition duration-300" title="جامعة أسوان">
+                <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="aswanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00f2fe" />
+                            <stop offset="100%" stop-color="#0056b3" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="url(#aswanGrad)" stroke-width="4" />
+                    <path d="M50 20 L75 40 L75 70 L50 85 L25 70 L25 40 Z" fill="url(#aswanGrad)" opacity="0.15" stroke="url(#aswanGrad)" stroke-width="2"/>
+                    <path d="M50 30 L65 42 V65 L50 75 L35 65 V42 Z" fill="none" stroke="#00f2fe" stroke-width="3" />
+                    <circle cx="50" cy="52" r="8" fill="#00f2fe" />
+                </svg>
+            </div>
+
+            <!-- عنوان المجلد بخط عريض جداً غير تقليدي وبارز ومكبر مع إزالة جملة د.عطية خميس -->
+            <div class="text-right">
+                <h1 class="text-xl sm:text-2xl font-black neon-text-gradient tracking-wide leading-tight">كتاب تكنولوجيا التعليم التفاعلي</h1>
+                <span class="text-[10px] text-cyan-400 font-black block mt-1">جامعة أسوان - كلية التربية النوعية</span>
+            </div>
+        </div>
+
+        <!-- شعار كلية التربية النوعية بأسوان المطور SVG متوهج -->
+        <div class="flex items-center gap-4">
+            <div class="w-14 h-14 flex items-center justify-center bg-slate-900 rounded-2xl border border-purple-500/30 p-1 shadow-[0_0_15px_rgba(155,93,229,0.15)] hover:scale-105 transition duration-300" title="جامعة أسوان">
+                <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="eduGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff007f" />
+                            <stop offset="100%" stop-color="#9b5de5" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="url(#eduGrad)" stroke-width="4" />
+                    <path d="M50 25 L80 40 L50 55 L20 40 Z" fill="url(#eduGrad)" opacity="0.3"/>
+                    <path d="M30 46 V65 C30 75 50 80 50 80 C50 80 70 75 70 65 V46" fill="none" stroke="#9b5de5" stroke-width="3"/>
+                    <path d="M80 40 V65" stroke="#ff007f" stroke-width="2"/>
+                    <circle cx="80" cy="65" r="3" fill="#ff007f"/>
+                </svg>
+            </div>
+
+            <!-- زر العودة لصفحة Canva الرئيسية -->
+            <a href="https://edutech2026.my.canva.site/" class="px-5 py-2.5 bg-gradient-to-l from-purple-700 via-[#0056b3] to-[#00f2fe] text-white font-black rounded-xl text-xs flex items-center gap-2 hover:shadow-[0_0_20px_rgba(0,242,254,0.45)] hover:scale-105 transition duration-300">
+                <i class="fa-solid fa-house"></i> رئيسية (Canva)
+            </a>
+        </div>
+    </header>
+
+    <!-- منتصف الصفحة: حاوية الكتاب ثلاثي الأبعاد والبيئة المحيطة -->
+    <main class="w-full max-w-5xl mx-auto my-6 flex flex-col justify-center items-center z-10">
+        
+        <div class="w-full relative flex justify-center items-center">
+            
+            <!-- الكتاب ثلاثي الأبعاد الرئيسي -->
+            <div id="book-element" class="book-3d w-full max-w-[950px] min-h-[580px] bg-[#1a120c] rounded-3xl p-4 border-4 border-[#3a2717] relative flex">
+                
+                <!-- الصفحة اليسرى (Left Page) - حجم خط أكبر وأوضح -->
+                <div id="page-left" class="flex-1 rounded-l-2xl p-7 sm:p-10 overflow-y-auto flex flex-col justify-between transition-colors duration-500 min-h-[520px] text-lg">
+                    <!-- المحتوى سيولد برمجياً عبر الـ JS -->
+                    <div id="page-left-content" class="leading-relaxed">جاري تحميل المعرفة الأكاديمية...</div>
+                    <div class="text-[11px] text-gray-500 mt-4 flex justify-between items-center border-t border-black/10 pt-3 font-bold" id="footer-left">
+                        <span id="page-left-number">1</span>
+                        <span>شعبة تكنولوجيا التعليم - أسوان</span>
+                    </div>
+                </div>
+
+                <!-- كعب الكتاب الأوسط الفاصل (Spine) -->
+                <div class="book-spine w-4 sm:w-6 h-full absolute left-1/2 -translate-x-1/2 top-0 z-20"></div>
+
+                <!-- الصفحة اليمنى (Right Page) - حجم خط أكبر وأوضح -->
+                <div id="page-right" class="flex-1 rounded-r-2xl p-7 sm:p-10 overflow-y-auto flex flex-col justify-between transition-colors duration-500 min-h-[520px] text-lg">
+                    <!-- المحتوى سيولد برمجياً عبر الـ JS -->
+                    <div id="page-right-content" class="leading-relaxed">جاري تحميل المعرفة الأكاديمية...</div>
+                    <div class="text-[11px] text-gray-500 mt-4 flex justify-between items-center border-t border-black/10 pt-3 font-bold" id="footer-right">
+                        <span>كلية التربية النوعية</span>
+                        <span id="page-right-number">2</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- شريط أزرار التنقل والتحكم الصوتي أسفل الكتاب مباشرة -->
+        <div class="w-full max-w-lg mt-6 flex justify-between items-center bg-slate-950/80 p-3 rounded-2xl border border-slate-800 shadow-2xl gap-2">
+            
+            <button onclick="turnPreviousPage()" class="px-5 py-3 bg-slate-800 hover:bg-slate-700 text-white rounded-xl font-black text-xs flex items-center gap-2 active:scale-95 transition">
+                <i class="fa-solid fa-arrow-right"></i> السابق
+            </button>
+
+            <!-- زر التحدث الصوتي وقفل القراءة -->
+            <div class="flex items-center gap-2">
+                <button id="btn-audio-narrator" onclick="toggleAudioNarrator()" class="w-11 h-11 rounded-full bg-purple-600/20 border border-purple-500/30 text-purple-400 hover:bg-purple-600 hover:text-white flex justify-center items-center transition glow-active" title="تشغيل القارئ الصوتي الذكي (AI)">
+                    <i id="narrator-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+                <span class="text-xs text-gray-300 font-bold hidden sm:inline">القارئ الصوتي</span>
+            </div>
+
+            <button onclick="turnNextPage()" class="px-5 py-3 bg-purple-600 hover:bg-purple-500 text-white rounded-xl font-black text-xs flex items-center gap-2 active:scale-95 transition">
+                التالي <i class="fa-solid fa-arrow-left"></i>
+            </button>
+
+        </div>
+
+    </main>
+
+    <!-- الجزء السفلي: الفوتر المعتمد -->
+    <footer class="w-full text-center py-4 text-xs text-gray-500 border-t border-slate-800/40 mt-6 z-10 font-bold">
+        <p>© 2026 جميع الحقوق محفوظة - مشروع تخرج معمل تكنولوجيا التعليم والتعلم التفاعلي بكلية التربية النوعية - جامعة أسوان</p>
+    </footer>
+
+    <!-- لوحة التنبيهات الذكية التفاعلية لتجنب الـ alert -->
+    <div id="book-toast" class="fixed bottom-6 right-6 px-6 py-4 bg-slate-950 border border-purple-500 rounded-2xl text-white font-bold text-xs shadow-2xl z-50 hidden transition-all duration-300">
+        يرجى المتابعة...
+    </div>
+
+    <!-- سكربت التحكم وتوليد الصفحات والأصوات والذكاء الاصطناعي -->
+    <script>
+        // ==========================================
+        // 📚 مستودع الصفحات والأوراق التعليمية المحدثة
+        // بمرجع الأستاذ الدكتور محمد عطية خميس رحمه الله
+        // ==========================================
+        const bookPages = [
+            // جولة 1: غلاف الكتاب الفاخر (Cover Page) - استبدال الغلاف بـ SVG تفاعلي مبهر لحل مشكلة الصورة
+            {
+                type: "cover",
+                leftHTML: `
+                    <div class="flex flex-col justify-center items-center text-center h-full gap-5">
+                        <div class="w-full h-44 bg-purple-500/5 rounded-3xl flex justify-center items-center border border-purple-500/25 shadow-2xl overflow-hidden hover:scale-[1.02] transition duration-300">
+                            <svg viewBox="0 0 200 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="coverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#9b5de5" />
+                                        <stop offset="50%" stop-color="#0056b3" />
+                                        <stop offset="100%" stop-color="#00f2fe" />
+                                    </linearGradient>
+                                </defs>
+                                <rect width="200" height="120" rx="15" fill="#070c19" />
+                                <path d="M0 20 H200 M0 40 H200 M0 60 H200 M0 80 H200 M0 100 H200 M20 0 V120 M40 0 V120 M60 0 V120 M80 0 V120 M100 0 V120 M120 0 V120 M140 0 V120 M160 0 V120 M180 0 V120" stroke="#1d2d44" stroke-width="0.5" />
+                                <circle cx="100" cy="60" r="35" fill="none" stroke="url(#coverGrad)" stroke-width="3" />
+                                <path d="M85 60 H115 M100 45 V75" stroke="#00f2fe" stroke-width="2" />
+                                <polygon points="100,50 110,65 90,65" fill="#9b5de5" />
+                            </svg>
+                        </div>
+                        <h4 class="text-sm uppercase tracking-widest text-purple-400 font-black">جامعة أسوان</h4>
+                        <p class="text-xs text-gray-400 font-bold">قسم تكنولوجيا التعليم - كلية التربية النوعية</p>
+                    </div>
+                `,
+                rightHTML: `
+                    <div class="flex flex-col justify-between h-full text-right">
+                        <div>
+                            <span class="text-sm text-yellow-500 font-black block mb-2">المجلد التحصيلي التفاعلي:</span>
+                            <h1 class="text-3xl sm:text-4xl font-black bg-gradient-to-l from-yellow-500 to-amber-600 bg-clip-text text-transparent leading-relaxed" id="header-title-theme">تكنولوجيا التعليم والتعلم</h1>
+                            <p class="text-sm text-gray-600 mt-3 leading-relaxed font-semibold">بوابة شاملة لبناء المعرفة بقلم أخصائي تكنولوجيا التعليم. استعرض تاريخ النشأة، والمفهوم، والمجالات الخمسة المقررة مع التقييم التفاعلي.</p>
+                        </div>
+                        
+                        <div class="border-t border-black/15 pt-4 mt-4">
+                            <span class="text-xs text-gray-500 block">إشراف أكاديمي مصمم بعناية:</span>
+                            <strong class="text-sm text-purple-600 block mt-1.5 font-black">طاقم أخصائيي تكنولوجيا التعليم بجامعة أسوان</strong>
+                        </div>
+                    </div>
+                `,
+                voiceLeft: "جامعة أسوان، شعبة تكنولوجيا التعليم ترحب بكم في المجلد التحصيلي التفاعلي.",
+                voiceRight: "مقدمة تكنولوجيا التعليم والتعلم، تصفح شامل لبنية التخصص وتاريخ نشأته والمجالات الخمسة المقررة بمرجع الأستاذ الدكتور محمد عطية خميس."
+            },
+
+            // جولة 2: مقدمة وتطور التخصص التاريخي (History & Evolution)
+            {
+                type: "normal",
+                leftHTML: `
+                    <div class="text-right flex flex-col justify-between h-full">
+                        <div>
+                            <span class="text-xs bg-purple-500/10 text-purple-600 px-3 py-1.5 rounded-full font-black inline-block mb-3"><i class="fa-solid fa-clock"></i> الفصل الأول: التطور والنشأة</span>
+                            <h2 class="text-xl font-black text-[#2c3e50] mt-1" id="page-h2-1">جذور وتاريخ تكنولوجيا التعليم</h2>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-3 leading-relaxed">لم يظهر هذا التخصص كطفرة مفاجئة؛ بل مرّ بأربعة أطوار ومراحل تاريخية متكاملة ليرتقي من مجرد أدوات بصرية إلى منظومة متكاملة:</p>
+                        </div>
+                        
+                        <div class="space-y-3 my-4">
+                            <div class="p-3.5 bg-black/5 rounded-2xl border border-black/5 flex gap-3 items-start hover:scale-[1.01] transition">
+                                <span class="text-lg">👀</span>
+                                <div>
+                                    <strong class="text-sm block text-purple-700 font-bold">1. طور التركيز على الحواس:</strong>
+                                    <span class="text-xs text-gray-500 leading-relaxed block mt-1">استخدام المعينات البصرية كخرائط ومجسمات ملموسة لمساعدة حواس المتعلمين ونقل المادة بنجاح.</span>
+                                </div>
+                            </div>
+                            <div class="p-3.5 bg-black/5 rounded-2xl border border-black/5 flex gap-3 items-start hover:scale-[1.01] transition">
+                                <span class="text-lg">📡</span>
+                                <div>
+                                    <strong class="text-sm block text-purple-700 font-bold">2. طور وسائل الاتصال ونظريات النقل:</strong>
+                                    <span class="text-xs text-gray-500 leading-relaxed block mt-1">الاهتمام بديناميكية التواصل وعناصر النقل الفعالة (المرسل والمستقبل والقناة).</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                rightHTML: `
+                    <div class="text-right flex flex-col justify-between h-full">
+                        <div>
+                            <h3 class="text-base font-black text-amber-600 mb-2">النظرة المنظومية المعاصرة:</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4 font-semibold">يعتمد التخصص اليوم كلياً على **أسلوب المنظومات (Systems Approach)**؛ وهو فكر تخطيطي وعملي رصين يحلل المدخلات، ويقود العمليات، ويطور المخرجات لضمان جودة استيعاب المادة.</p>
+                        </div>
+
+                        <!-- رسم تفاعلي SVG لأسلوب المنظومة الهندسية في التعليم -->
+                        <div class="w-full h-36 flex justify-center items-center bg-black/5 border border-black/5 rounded-3xl p-3 shadow-inner">
+                            <svg viewBox="0 0 200 80" class="w-full h-full">
+                                <rect x="5" y="25" width="50" height="30" rx="8" fill="#4f46e5" opacity="0.85"/>
+                                <text x="30" y="44" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle" font-family="Cairo">المدخلات</text>
+                                
+                                <path d="M 55,40 L 75,40" stroke="#4f46e5" stroke-width="2" stroke-dasharray="3 2"/>
+                                
+                                <rect x="75" y="25" width="50" height="30" rx="8" fill="#06b6d4" opacity="0.85"/>
+                                <text x="100" y="44" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle" font-family="Cairo">العمليات</text>
+                                
+                                <path d="M 125,40 L 145,40" stroke="#06b6d4" stroke-width="2" stroke-dasharray="3 2"/>
+                                
+                                <rect x="145" y="25" width="50" height="30" rx="8" fill="#10b981" opacity="0.85"/>
+                                <text x="170" y="44" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle" font-family="Cairo">المخرجات</text>
+                            </svg>
+                        </div>
+
+                        <p class="text-[11px] text-gray-400 mt-3 leading-relaxed text-center font-bold">مخطط تفاعلي يمثل نموذج أسلوب المنظومات (المدخلات، العمليات، والمخرجات) المقررة علمياً.</p>
+                    </div>
+                `,
+                voiceLeft: "الفصل الأول، التطور والنشأة. لم يظهر هذا التخصص كطفرة مفاجئة؛ بل مرّ بأربعة أطوار وتاريخ حافل.",
+                voiceRight: "يعتمد التخصص اليوم على أسلوب المنظومات، وهو فكر تخطيطي وعملي يحلل المدخلات ويقود العمليات ويطور المخرجات لضمان جودة التعليم."
+            },
+
+            // جولة 3: مفهوم تكنولوجيا التعليم (Concept Breakdown)
+            {
+                type: "normal",
+                leftHTML: `
+                    <div class="text-right flex flex-col justify-between h-full">
+                        <div>
+                            <span class="text-xs bg-cyan-500/10 text-cyan-600 px-3 py-1.5 rounded-full font-black inline-block mb-3"><i class="fa-solid fa-cube"></i> الفصل الثاني: صياغة المفهوم</span>
+                            <h2 class="text-xl font-black text-[#2c3e50] mt-1" id="page-h2-2">بنية ومفهوم عطية خميس</h2>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-3 leading-relaxed">يصوغ الأستاذ الدكتور **محمد عطية خميس** مفهوم تكنولوجيا التعليم في كتابه الرائد بأنه:</p>
+                            <blockquote class="border-r-4 border-cyan-500 pr-4 my-4 text-xs sm:text-sm italic text-gray-700 leading-relaxed font-bold bg-black/5 p-3 rounded-2xl">
+                                "العلم الذي يبحث في النظرية والتطبيق الخاصة بتصميم مصادر التعلم وعملياته، وتطويرها، واستخدامها، وإدارتها، وتقويمها، من أجل تسهيل التعلم الإنساني وتعميق الأداء الأكاديمي."
+                            </blockquote>
+                        </div>
+                    </div>
+                `,
+                rightHTML: `
+                    <div class="text-right flex flex-col justify-between h-full">
+                        <div>
+                            <h3 class="text-base font-black text-amber-600 mb-2">أركان المفهوم الأكاديمية:</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">يتضمن المفهوم ركيزتين أساسيتين لا غنى عنهما لتصميم وتخطيط الدرس الرقمي التكنولوجي:</p>
+                        </div>
+
+                        <!-- رسم توضيحي للمفهوم وعناصره -->
+                        <div class="grid grid-cols-2 gap-4 my-2">
+                            <div class="p-3 bg-black/5 rounded-2xl border border-black/5 text-center hover:scale-[1.02] transition">
+                                <span class="text-2xl block mb-1">⚙️</span>
+                                <strong class="text-xs sm:text-sm text-cyan-600 block mt-1 font-black">العمليات:</strong>
+                                <span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">تشمل التخطيط والسيناريوهات والخطوات التنظيمية الحركية.</span>
+                            </div>
+                            <div class="p-3 bg-black/5 rounded-2xl border border-black/5 text-center hover:scale-[1.02] transition">
+                                <span class="text-2xl block mb-1">📦</span>
+                                <strong class="text-xs sm:text-sm text-cyan-600 block mt-1 font-black">المصادر:</strong>
+                                <span class="text-[10px] text-gray-500 block mt-1 leading-relaxed">تشمل العتاد المادي والبرمجيات والمصادر البشرية الحية.</span>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-gray-400 leading-relaxed text-center font-bold">العمليات والمصادر هما الكفتان اللتان يرتكز عليهما العلم لتسهيل وتوضيح الفهم.</p>
+                    </div>
+                `,
+                voiceLeft: "الفصل الثاني، صياغة المفهوم. يصوغ الدكتور محمد عطية خميس المفهوم بأنه العلم المعني بنظرية وتطبيق تصميم مصادر التعلم وعملياته.",
+                voiceRight: "أركان المفهوم الأكاديمية، يتضمن المفهوم ركيزتين أساسيتين هما العمليات والمصادر لتسهيل وتوضيح الدرس الرقمي."
+            },
+
+            // جولة 4: المجالات الخمسة الكبرى لتكنولوجيا التعليم (The 5 Domains)
+            {
+                type: "normal",
+                leftHTML: `
+                    <div class="text-right flex flex-col justify-between h-full">
+                        <div>
+                            <span class="text-xs bg-purple-500/10 text-purple-600 px-3 py-1.5 rounded-full font-black inline-block mb-3"><i class="fa-solid fa-folder-open"></i> الفصل الثالث: مجالات التخصص</span>
+                            <h2 class="text-xl font-black text-[#2c3e50] mt-1" id="page-h2-3">المجالات الخمسة المقررة</h2>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">يتألف عمل أخصائي تكنولوجيا التعليم وتعاونه من خمس مجالات دقيقة وشاملة تتفاعل وتتكامل فيما بينها:</p>
+                        </div>
+                        
+                        <div class="space-y-2.5 my-3">
+                            <div class="p-2.5 bg-black/5 rounded-xl border border-black/5 flex gap-2.5 items-center hover:translate-x-[-4px] transition-transform">
+                                <span class="text-xs sm:text-sm font-black text-purple-700">1. التصميم (Design):</span>
+                                <span class="text-[11px] text-gray-500 font-bold">صياغة ووصف شروط ومواصفات التعلم.</span>
+                            </div>
+                            <div class="p-2.5 bg-black/5 rounded-xl border border-black/5 flex gap-2.5 items-center hover:translate-x-[-4px] transition-transform">
+                                <span class="text-xs sm:text-sm font-black text-purple-700">2. التطوير (Development):</span>
+                                <span class="text-[11px] text-gray-500 font-bold">الإنتاج والبرمجة والتحويل لمنتج ملموس.</span>
+                            </div>
+                            <div class="p-2.5 bg-black/5 rounded-xl border border-black/5 flex gap-2.5 items-center hover:translate-x-[-4px] transition-transform">
+                                <span class="text-xs sm:text-sm font-black text-purple-700">3. الاستخدام (Utilization):</span>
+                                <span class="text-[11px] text-gray-500 font-bold">التوظيف الفعلي وعرض المواد بالصف.</span>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                rightHTML: `
+                    <div class="text-right flex flex-col justify-between h-full">
+                        <div class="space-y-3">
+                            <div class="p-3 bg-black/5 rounded-2xl border border-black/5 flex gap-3 items-start hover:scale-[1.01] transition">
+                                <span class="text-2xl">🗄️</span>
+                                <div>
+                                    <strong class="text-xs sm:text-sm block text-purple-700 font-black">4. الإدارة والتنظيم (Management):</strong>
+                                    <span class="text-[11px] text-gray-500 leading-relaxed block mt-1">تنسيق وإدارة مصادر ومشاريع التعلم الرقمية وحل المعضلات الفنية.</span>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-black/5 rounded-2xl border border-black/5 flex gap-3 items-start hover:scale-[1.01] transition">
+                                <span class="text-2xl">📊</span>
+                                <div>
+                                    <strong class="text-xs sm:text-sm block text-purple-700 font-black">5. التقويم والقياس (Evaluation):</strong>
+                                    <span class="text-[11px] text-gray-500 leading-relaxed block mt-1">التحقق من الكفاءة والجودة ومدى تحقق الأهداف والنتائج التعليمية المرجوة.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-black/5 p-3 rounded-2xl border border-purple-500/20 text-[11px] text-gray-600 font-semibold leading-relaxed mt-4">
+                            <strong>💡 دورك كمهندس تكنولوجيا:</strong> تقع مشاريع تخرجكم وإبداعاتكم الرقمية وتطويركم للمعامل والمنصات التفاعلية تحت مجالي **التطوير والاستخدام** بشكل مباشر وعملي!
+                        </div>
+                    </div>
+                `,
+                voiceLeft: "الفصل الثالث، مجالات التخصص، يضم التخصص خمس مجالات كبرى هي التصميم والتطوير والاستخدام.",
+                voiceRight: "الإدارة والتنظيم والتقويم والقياس. تقع مشاريع تخرجكم المتميزة لجامعة أسوان تحت مجالي التطوير والاستخدام."
+            },
+
+            // جولة 5: الاختبار التفاعلي الذكي لتقييم الطالب (Interactive Multi-Question Assessment)
+            {
+                type: "quiz",
+                leftHTML: `
+                    <div class="text-right flex flex-col justify-between h-full">
+                        <div>
+                            <span class="text-xs bg-purple-500/10 text-purple-600 px-3 py-1.5 rounded-full font-black inline-block mb-3"><i class="fa-solid fa-gamepad"></i> التقييم التفاعلي المطور</span>
+                            <h2 class="text-xl font-black text-[#2c3e50] mt-1" id="page-h2-4">أكّد معرفتك وسجّل بياناتك!</h2>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">اكتب اسمك بالأسفل واجب عن سلسلة الأسئلة التقييمية المتتالية بالصفحة المقابلة للحصول على رخصة المتميز الرقمية المعتمدة فوراً!</p>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <label class="text-xs text-gray-500 font-black block mb-2">اسم الطالب رباعي:</label>
+                            <input type="text" id="student-book-name" placeholder="أدخل اسمك الكريم هنا..." class="w-full bg-black/5 border border-black/15 rounded-2xl px-4 py-3 text-xs sm:text-sm text-right focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 font-bold transition">
+                        </div>
+
+                        <div class="text-[11px] text-gray-500 leading-relaxed mt-4 bg-black/5 p-3 rounded-2xl font-bold border border-black/5">
+                            📌 سيتم حقن وتخصيص الاسم المكتوب بالشهادة تلقائياً بمجرد إجابتك على الأسئلة الخمسة وحصولك على الدرجة الكاملة!
+                        </div>
+                    </div>
+                `,
+                rightHTML: `
+                    <div class="text-right flex flex-col justify-between h-full" id="quiz-flow-container">
+                        <!-- جاري تهيئة تدفق الأسئلة الخمسة برمجياً -->
+                    </div>
+                `,
+                voiceLeft: "التقييم التفاعلي الذكي المطور، اكتب اسمك الكريم أولاً في حقل الإدخال لتجيب على الأسئلة الخمسة المتتالية.",
+                voiceRight: "أجب عن كل سؤال بدقة وانقر على زر التالي لتجميع درجات التميز وتصميم شهادتك المعتمدة."
+            },
+
+            // جولة 6: صفحة التكريم والشهادة النهائية المضيئة (Certification Page)
+            {
+                type: "certificate",
+                leftHTML: `
+                    <div class="text-right flex flex-col justify-between h-full">
+                        <div>
+                            <span class="text-xs bg-emerald-500/10 text-emerald-600 px-3 py-1.5 rounded-full font-black inline-block mb-3"><i class="fa-solid fa-graduation-cap"></i> بوابة التميز الأكاديمي</span>
+                            <h2 class="text-xl font-black text-[#2c3e50] mt-1" id="page-h2-5">تهانينا الحارة!</h2>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed font-semibold">لقد أكملت بنجاح وتفوق قراءة وتصفح الكتاب التفاعلي وحققت الدرجة الكاملة في الاختبار التقييمي لمقرر تكنولوجيا التعليم بجامعة أسوان.</p>
+                        </div>
+
+                        <div class="bg-black/5 p-4 rounded-2xl border border-dashed border-emerald-500/30 text-center">
+                            <span class="text-5xl block mb-2 animate-bounce">🏅</span>
+                            <strong class="text-xs sm:text-sm text-emerald-600 block font-black">أخصائي تكنولوجيا معتمد</strong>
+                            <p class="text-[10px] text-gray-500 mt-1 leading-relaxed">تؤهلك هذه الرخصة الافتراضية للبدء في ممارسة أدوار أخصائي تكنولوجيا التعليم داخل مدارس المعرفة الرقمية بكفاءة.</p>
+                        </div>
+                    </div>
+                `,
+                rightHTML: `
+                    <!-- لوحة شهادة التقدير الرقمية الفاخرة والمضيئة والمطورة -->
+                    <div class="h-full bg-gradient-to-br from-[#0c1427] to-[#040814] border-4 border-double border-emerald-500 rounded-3xl p-5 flex flex-col justify-between text-center relative overflow-hidden shadow-2xl">
+                        <div class="absolute -top-10 -right-10 w-24 h-24 bg-emerald-500/20 rounded-full blur-xl"></div>
+                        
+                        <h4 class="text-[11px] text-emerald-400 font-black tracking-widest"><i class="fa-solid fa-award"></i> رخصة التميز التكنولوجي المعتمدة</h4>
+                        
+                        <div class="my-auto">
+                            <p class="text-[10px] text-gray-400">تشهد كلية التربية النوعية بجامعة أسوان بأن البطل:</p>
+                            <h2 id="cert-holder-name-display" class="text-base sm:text-lg font-black text-transparent bg-clip-text bg-gradient-to-l from-yellow-400 to-emerald-400 mt-2 mb-2 drop-shadow-[0_0_12px_#10b981]">[اسم الطالب]</h2>
+                            <p class="text-[10px] text-gray-400">قد استكمل قراءة وبناء بنية التخصص لمقرر الأستاذ الدكتور</p>
+                            <strong class="text-xs sm:text-sm text-emerald-300 block mt-1 font-black">محمد عطية خميس رحمه الله</strong>
+                            <span class="text-[9px] text-gray-500 mt-1.5 block">بتقدير ممتاز جداً مع مرتبة الشرف والذكاء المعرفي</span>
+                        </div>
+
+                        <div class="flex justify-between items-center border-t border-dashed border-slate-800 pt-3 text-[9px] text-gray-500">
+                            <span>توقيع: معمل التكنولوجيا المطور أسوان 🤖</span>
+                            <span>عام التخرج: 2026 م</span>
+                        </div>
+                    </div>
+                `,
+                voiceLeft: "بوابة التميز الأكاديمي، تهانينا الحارة، لقد أكملت بنجاح وتفوق قراءة وتصفح الكتاب وحصلت على رخصة الأخصائي المعتمدة.",
+                voiceRight: "رخصة التميز التكنولوجي المعتمدة، تشهد كلية التربية النوعية بجامعة أسوان بأن البطل قد استكمل بنية التخصص للدكتور محمد عطية خميس بتقدير ممتاز."
+            }
+        ];
+
+        // ==========================================
+        // 📝 بنية الأسئلة الخمسة التفاعلية المضافة (Quiz Database)
+        // ==========================================
+        const quizQuestions = [
+            {
+                question: "ما هو العلم الذي يصوغه د. عطية خميس بأنه المعني بنظرية وتطبيق تصميم وتطوير واستخدام وإدارة وتقويم مصادر وعمليات التعلم؟",
+                options: ["أ. علم هندسة المنشآت والعتاد", "ب. علم تكنولوجيا التعليم والتعلم", "ج. علم نظريات المحاكاة الصناعية"],
+                correctIndex: 1,
+                explanation: "أحسنت! تكنولوجيا التعليم والتعلم هي العلم المعني بالنظرية والتطبيق لمصادر وعمليات التعلم."
+            },
+            {
+                question: "أي من المجالات التالية يعني بالإنتاج الفعلي والبرمجي لمصادر التعلم وتحويل مواصفات التصميم إلى منتج ملموس؟",
+                options: ["أ. مجال التقويم", "ب. مجال التصميم", "ج. مجال التطوير والإنتاج"],
+                correctIndex: 2,
+                explanation: "صحيح! مجال التطوير والإنتاج هو المعني بالصناعة والبرمجة والإنتاج الفعلي للمصادر والبرمجيات."
+            },
+            {
+                question: "ما هو الفكر التخطيطي والرصين الذي يحلل المدخلات ويقود العمليات لتطوير المخرجات لضمان جودة التعليم؟",
+                options: ["أ. أسلوب المنظومات (Systems Approach)", "ب. أسلوب المحاكاة العشوائية", "ج. الفكر البصري التقليدي"],
+                correctIndex: 0,
+                explanation: "ممتاز! أسلوب المنظومات هو الفكر المعاصر الذي يحلل المنظومة إلى مدخلات وعمليات ومخرجات."
+            },
+            {
+                question: "ما هي الركيزتان الأساسيتان اللتان ينبني عليهما أركان المفهوم الأكاديمي لتكنولوجيا التعليم؟",
+                options: ["أ. العتاد الصلب والحواسب فقط", "ب. العمليات والمصادر", "ج. الكتب المطبوعة والامتحانات"],
+                correctIndex: 1,
+                explanation: "إجابة رائعة! العمليات والمصادر هما الركيزتان اللتان يرتكز عليهما العلم لتسهيل وتعميق التعلم."
+            },
+            {
+                question: "ما هي المرحلة التاريخية التي ركزت على ديناميكية التواصل وعناصر النقل (المرسل والمستقبل والقناة)؟",
+                options: ["أ. طور التركيز على الحواس", "ب. طور وسائل الاتصال ونظريات النقل", "ج. طور معينات التدريس الأولى"],
+                correctIndex: 1,
+                explanation: "مذهل! طور وسائل الاتصال ركز كلياً على كيفية تدفق الرسالة بين المعلم والمتعلم وقنوات التغذية الراجعة."
+            }
+        ];
+
+        let activePageIndex = 0;
+        let activeTheme = 'sepia';
+        let isAudioPlaying = false;
+        let currentQuizIndex = 0;
+        let answeredQuestions = 0;
+        let correctAnswersCount = 0;
+
+        // ==========================================
+        // 🎵 محرك الصوت والمؤثرات البرمجية لتشغيل تقليب الأوراق
+        // ==========================================
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playFlipSound() {
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.35);
+                
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.35);
+            } catch (e) {
+                // تجاوز صامت في حال عدم دعم الصوت بالمتصفح
+            }
+        }
+
+        // دالة لعرض الإشعارات السريعة بديلة الـ alert
+        function showToast(message) {
+            const toast = document.getElementById('book-toast');
+            toast.innerText = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3500);
+        }
+
+        // ==========================================
+        // 🎨 محرك تغيير السمات والألوان التفاعلية للكتاب (Themes)
+        // ==========================================
+        function changeBookTheme(themeName) {
+            activeTheme = themeName;
+            const bookEl = document.getElementById('book-element');
+            const leftPage = document.getElementById('page-left');
+            const rightPage = document.getElementById('page-right');
+
+            // تصفير الأنماط السابقة
+            leftPage.className = leftPage.className.replace(/bg-\w+|text-\w+|border-\w+/g, "");
+            rightPage.className = rightPage.className.replace(/bg-\w+|text-\w+|border-\w+/g, "");
+
+            if (themeName === 'sepia') {
+                bookEl.style.borderColor = '#3a2717';
+                bookEl.style.backgroundColor = '#1a120c';
+                leftPage.classList.add('bg-sepiaBg', 'text-sepiaText', 'border-sepiaBorder');
+                rightPage.classList.add('bg-sepiaBg', 'text-sepiaText', 'border-sepiaBorder');
+                
+                updateDynamicElementsTheme('#3a2717');
+            } else if (themeName === 'cream') {
+                bookEl.style.borderColor = '#2c3e50';
+                bookEl.style.backgroundColor = '#131c26';
+                leftPage.classList.add('bg-[#faf7ee]', 'text-slate-800', 'border-yellow-200');
+                rightPage.classList.add('bg-[#faf7ee]', 'text-slate-800', 'border-yellow-200');
+                
+                updateDynamicElementsTheme('#1e293b');
+            } else if (themeName === 'dark') {
+                bookEl.style.borderColor = '#1f2937';
+                bookEl.style.backgroundColor = '#030712';
+                leftPage.classList.add('bg-[#111827]', 'text-gray-100', 'border-gray-800');
+                rightPage.classList.add('bg-[#111827]', 'text-gray-100', 'border-gray-800');
+                
+                updateDynamicElementsTheme('#00f2fe');
+            }
+        }
+
+        function updateDynamicElementsTheme(colorHex) {
+            for (let i = 1; i <= 5; i++) {
+                const el1 = document.getElementById(`page-h2-${i}`);
+                if (el1) el1.style.color = colorHex;
+            }
+            const mainTitle = document.getElementById('header-title-theme');
+            if (mainTitle && activeTheme !== 'dark') {
+                mainTitle.style.color = '#1f2937';
+            } else if (mainTitle) {
+                mainTitle.style.color = '#00f2fe';
+            }
+        }
+
+        // ==========================================
+        // 🔄 محرك تدوير الصفحات وعرض المحتوى
+        // ==========================================
+        function loadActivePage() {
+            const pageData = bookPages[activePageIndex];
+            
+            // إدراج محتويات الصفحة اليسرى واليمنى
+            document.getElementById('page-left-content').innerHTML = pageData.leftHTML;
+            document.getElementById('page-right-content').innerHTML = pageData.rightHTML;
+
+            // تحديث أرقام الصفحات
+            document.getElementById('page-left-number').innerText = (activePageIndex * 2) + 1;
+            document.getElementById('page-right-number').innerText = (activePageIndex * 2) + 2;
+
+            // تفعيل السمة الحالية مجدداً لضمان ثبات المظهر
+            changeBookTheme(activeTheme);
+
+            // تفعيل نظام تدفق الأسئلة إذا كنا في صفحة الاختبار
+            if (pageData.type === "quiz") {
+                renderQuizFlow();
+            }
+
+            // نطق صوتي تلقائي إذا كان القارئ الذكي قيد التشغيل
+            if (isAudioPlaying) {
+                speakActivePageAudio();
+            }
+        }
+
+        function turnNextPage() {
+            if (activePageIndex < bookPages.length - 1) {
+                // فحص إدخال الاسم في الجولة الخامسة قبل المتابعة
+                if (activePageIndex === 4) {
+                    const nameInput = document.getElementById('student-book-name');
+                    if (nameInput && !nameInput.value.trim()) {
+                        showToast("يرجى كتابة اسم الطالب أولاً لتسجيل الشهادة وتنشيط تخرجك!");
+                        return;
+                    }
+                    if (answeredQuestions < quizQuestions.length) {
+                        showToast("يرجى الإجابة على جميع الأسئلة التقييمية الخمسة أولاً!");
+                        return;
+                    }
+                }
+
+                playFlipSound();
+                
+                // تطبيق أنيميشن الحركة على الكتاب
+                const bookEl = document.getElementById('book-element');
+                bookEl.style.animation = "flipPageLeft 0.5s ease-out";
+                setTimeout(() => { bookEl.style.animation = ""; }, 500);
+
+                activePageIndex++;
+                loadActivePage();
+
+                // تحديث اسم الخريج في الشهادة بالصفحة الأخيرة
+                if (activePageIndex === 5) {
+                    const nameVal = document.getElementById('student-book-name').value.trim();
+                    const disp = document.getElementById('cert-holder-name-display');
+                    if (disp) disp.innerText = nameVal;
+                }
+            } else {
+                showToast("لقد وصلت لآخر صفحات كتاب المعرفة التفاعلي!");
+            }
+        }
+
+        function turnPreviousPage() {
+            if (activePageIndex > 0) {
+                playFlipSound();
+
+                const bookEl = document.getElementById('book-element');
+                bookEl.style.animation = "flipPageRight 0.5s ease-out";
+                setTimeout(() => { bookEl.style.animation = ""; }, 500);
+
+                activePageIndex--;
+                loadActivePage();
+            } else {
+                showToast("أنت بالفعل في الصفحة الأولى وغلاف الكتاب!");
+            }
+        }
+
+        // ==========================================
+        // 🤖 محرك القارئ الصوتي التفاعلي بالذكاء الاصطناعي (مصلح ومتوافق)
+        // ==========================================
+        function toggleAudioNarrator() {
+            const btn = document.getElementById('btn-audio-narrator');
+            const icon = document.getElementById('narrator-icon');
+
+            if (!isAudioPlaying) {
+                isAudioPlaying = true;
+                btn.className = "w-11 h-11 rounded-full bg-emerald-600/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-600 hover:text-white flex justify-center items-center transition glow-active";
+                icon.className = "fa-solid fa-volume-high animate-bounce";
+                speakActivePageAudio();
+                showToast("تم تنشيط القارئ الصوتي بنجاح!");
+            } else {
+                isAudioPlaying = false;
+                btn.className = "w-11 h-11 rounded-full bg-purple-600/20 border border-purple-500/30 text-purple-400 hover:bg-purple-600 hover:text-white flex justify-center items-center transition";
+                icon.className = "fa-solid fa-volume-high";
+                
+                if (window.speechSynthesis) {
+                    window.speechSynthesis.cancel();
+                }
+                showToast("تم إيقاف القارئ الصوتي.");
+            }
+        }
+
+        function speakActivePageAudio() {
+            if (!window.speechSynthesis) return;
+
+            // إيقاف أي تحدث سابق لضمان ثبات القنوات
+            window.speechSynthesis.cancel();
+
+            // حل تعليق الصوت لمتصفح كروم تلقائياً
+            if (window.speechSynthesis.paused) {
+                window.speechSynthesis.resume();
+            }
+
+            const pageData = bookPages[activePageIndex];
+            
+            // دمج نصوص التحدث للصفحة اليسرى واليمنى معاً بصوت منسق
+            const fullSpeechText = `${pageData.voiceLeft} ... تليها الصفحة المقابلة ... ${pageData.voiceRight}`;
+
+            const utterance = new SpeechSynthesisUtterance(fullSpeechText);
+            utterance.lang = "ar-EG"; // تعيين اللغة للعربية الفصحى بدقة
+            utterance.rate = 0.85;    // سرعة تلاوة متزنة لضمان الفهم التعليمي الأكاديمي
+
+            // استيراد صوت عربي مميز متواجد بالمتصفح إن وجد
+            const voices = window.speechSynthesis.getVoices();
+            const arabicVoice = voices.find(v => v.lang.includes('ar'));
+            if (arabicVoice) {
+                utterance.voice = arabicVoice;
+            }
+
+            utterance.onend = () => {
+                if (isAudioPlaying) {
+                    document.getElementById('narrator-icon').className = "fa-solid fa-volume-high";
+                }
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // ضمان استئناف قنوات الصوت عند تحميل الأصوات بالمتصفح
+        if (window.speechSynthesis) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                if (isAudioPlaying) speakActivePageAudio();
+            };
+        }
+
+        // ==========================================
+        // 🎮 محرك الاختبار التفاعلي الذكي بخمسة أسئلة (Quiz Flow)
+        // ==========================================
+        function renderQuizFlow() {
+            const container = document.getElementById('quiz-flow-container');
+            if (!container) return;
+
+            if (answeredQuestions >= quizQuestions.length) {
+                // شاشة اكتمال التحدي النهائي
+                container.innerHTML = `
+                    <div class="text-center py-5 flex flex-col justify-center items-center h-full gap-4">
+                        <span class="text-5xl animate-bounce">🏆</span>
+                        <h3 class="text-base font-black text-emerald-600 leading-relaxed">اكتمل التحدي الأكاديمي بنجاح!</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 font-semibold leading-relaxed">لقد أجبت بنجاح على جميع الأسئلة الخمسة التقييمية في تكنولوجيا التعليم.</p>
+                        <div class="bg-emerald-500/10 border border-emerald-500/30 px-5 py-3 rounded-2xl">
+                            <span class="text-xs text-emerald-700 font-bold block">مجموع إجاباتك الصحيحة:</span>
+                            <strong class="text-lg text-emerald-600 font-black block">${correctAnswersCount} من أصل 5</strong>
+                        </div>
+                        <p class="text-[11px] text-gray-400 font-bold">يرجى نقر زر "التالي" بالأسفل للانتقال واستلام شهادة تخرجك المضيئة لجامعة أسوان!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const currentQ = quizQuestions[currentQuizIndex];
+            
+            // شريط تقدم الأسئلة المتوهج
+            const progressPercent = ((currentQuizIndex) / quizQuestions.length) * 100;
+
+            container.innerHTML = `
+                <div class="flex flex-col justify-between h-full">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-[10px] bg-cyan-500/15 text-cyan-700 px-2.5 py-1 rounded-full font-black">الاختبار التفاعلي: السؤال ${currentQuizIndex + 1} من 5</span>
+                            <span class="text-xs text-purple-600 font-black">النقاط: ${correctAnswersCount} / 5</span>
+                        </div>
+                        
+                        <!-- شريط تقدم الأسئلة -->
+                        <div class="w-full bg-black/5 h-2 rounded-full overflow-hidden mb-4 border border-black/5">
+                            <div class="bg-gradient-to-l from-cyan-400 to-purple-500 h-full transition-all duration-300" style="width: ${progressPercent}%"></div>
+                        </div>
+
+                        <h3 class="text-xs sm:text-sm font-black text-gray-800 leading-relaxed mb-4">${currentQ.question}</h3>
+                    </div>
+
+                    <!-- أزرار الاختيارات الكرتونية غير التقليدية وعريضة الحجم -->
+                    <div class="space-y-2.5 my-2" id="options-buttons-box">
+                        ${currentQ.options.map((option, idx) => `
+                            <button onclick="evaluateQuizChoice(${idx}, this)" class="w-full py-2.5 px-4 bg-black/5 border border-black/5 hover:border-purple-500 text-right text-xs sm:text-sm font-bold rounded-2xl transition flex justify-between items-center active:scale-[0.99]">
+                                <span>${option}</span>
+                                <i class="fa-regular fa-circle text-gray-400"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- صندوق التغذية الراجعة والشرح -->
+                    <div id="quiz-feedback-box" class="hidden p-3 rounded-2xl text-[11px] leading-relaxed transition-all duration-300">
+                        <!-- التقييم والشرح يظهر هنا -->
+                    </div>
+
+                    <!-- زر السؤال التالي المدمج -->
+                    <button id="btn-next-quiz-stage" onclick="advanceQuizFlow()" class="hidden w-full py-2.5 mt-3 bg-gradient-to-l from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white rounded-2xl font-black text-xs transition duration-300 shadow-lg active:scale-95">
+                        انقر للمتابعة للسؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function evaluateQuizChoice(clickedIdx, clickedBtn) {
+            const currentQ = quizQuestions[currentQuizIndex];
+            const feedback = document.getElementById('quiz-feedback-box');
+            const nextBtn = document.getElementById('btn-next-quiz-stage');
+            const optionsBox = document.getElementById('options-buttons-box');
+
+            // قفل نقرات باقي الأزرار
+            const buttons = optionsBox.querySelectorAll('button');
+            buttons.forEach(btn => btn.disabled = true);
+
+            feedback.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+
+            const isCorrect = clickedIdx === currentQ.correctIndex;
+
+            if (isCorrect) {
+                clickedBtn.className = "w-full py-2.5 px-4 bg-emerald-500/10 border-2 border-emerald-500 text-emerald-800 text-right text-xs sm:text-sm font-black rounded-2xl transition flex justify-between items-center shadow-[0_0_15px_rgba(16,185,129,0.15)]";
+                clickedBtn.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600";
+                
+                feedback.innerHTML = `🎉 <strong>إجابة صحيحة وممتازة!</strong> ${currentQ.explanation}`;
+                feedback.className = "p-3 bg-emerald-500/10 border-r-4 border-emerald-500 rounded-2xl text-[11px] text-emerald-700 leading-relaxed font-semibold mt-3";
+                
+                correctAnswersCount++;
+                playQuizTone(true);
+            } else {
+                clickedBtn.className = "w-full py-2.5 px-4 bg-rose-500/10 border-2 border-rose-500 text-rose-800 text-right text-xs sm:text-sm font-black rounded-2xl transition flex justify-between items-center";
+                clickedBtn.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-600";
+
+                // إبراز الإجابة الصحيحة باللون الأخضر
+                buttons[currentQ.correctIndex].className = "w-full py-2.5 px-4 bg-emerald-500/10 border-2 border-emerald-500 text-emerald-800 text-right text-xs sm:text-sm font-black rounded-2xl transition flex justify-between items-center";
+                buttons[currentQ.correctIndex].querySelector('i').className = "fa-solid fa-circle-check text-emerald-600";
+                
+                feedback.innerHTML = `❌ <strong>للأسف الإجابة خاطئة!</strong> ${currentQ.explanation}`;
+                feedback.className = "p-3 bg-rose-500/10 border-r-4 border-rose-500 rounded-2xl text-[11px] text-rose-700 leading-relaxed font-semibold mt-3";
+                
+                playQuizTone(false);
+            }
+
+            answeredQuestions++;
+        }
+
+        function advanceQuizFlow() {
+            if (currentQuizIndex < quizQuestions.length - 1) {
+                currentQuizIndex++;
+                renderQuizFlow();
+            } else {
+                // اكتمال الأسئلة الخمسة بالكامل
+                renderQuizFlow();
+                showToast("تهانينا الحارة! لقد أكملت جميع الأسئلة، اضغط على التالي بالأسفل لرؤية الشهادة.");
+            }
+        }
+
+        function playQuizTone(isCorrect) {
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (isCorrect) {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15); // A5
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.15);
+                } else {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.25);
+                }
+            } catch (e) {}
+        }
+
+        // تحميل أولي للكتاب بمجرد جاهزية الصفحة
+        window.onload = () => {
+            loadActivePage();
+        };
+    </script>
+</body>
+</html>
